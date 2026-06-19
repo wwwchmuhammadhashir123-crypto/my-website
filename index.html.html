@@ -1,0 +1,325 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brown-dark:#3D1F0D;
+  --brown-mid:#6B3A1F;
+  --brown-wood:#8B5E3C;
+  --cream:#FBF5EE;
+  --green-leaf:#4A8C2A;
+  --green-light:#6BBF3E;
+  --white:#FFFFFF;
+  --text-dark:#2C1A0E;
+  --text-muted:#7A5C44;
+}
+body{font-family:'Segoe UI',sans-serif;background:var(--cream);color:var(--text-dark)}
+.nav{background:var(--brown-dark);padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--green-leaf)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.logo-circle{width:42px;height:42px;border-radius:50%;background:var(--brown-wood);display:flex;align-items:center;justify-content:center;border:2px solid var(--green-leaf);overflow:hidden;flex-shrink:0}
+.logo-svg{width:100%;height:100%}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-name{color:var(--white);font-size:15px;font-weight:700;letter-spacing:.5px}
+.logo-sub{color:var(--green-light);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.nav-links{display:flex;gap:1.25rem;list-style:none}
+.nav-links a{color:var(--cream);font-size:13px;text-decoration:none;opacity:.85;cursor:pointer}
+.nav-links a:hover{color:var(--green-light);opacity:1}
+.cart-btn{background:var(--green-leaf);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.cart-badge{background:var(--white);color:var(--green-leaf);border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hero{background:var(--brown-dark);padding:2.5rem 2rem;text-align:center;position:relative;border-bottom:3px solid var(--green-leaf)}
+.hero-logo{width:90px;height:90px;border-radius:50%;background:var(--brown-wood);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;border:3px solid var(--green-leaf)}
+.hero h1{font-size:2.5rem;color:var(--white);font-weight:700;letter-spacing:1px}
+.hero h1 span{color:var(--green-light)}
+.hero p{color:var(--cream);font-size:.95rem;margin:.6rem 0 1.5rem;opacity:.85}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--green-leaf);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:500;cursor:pointer}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--white);border-radius:8px;padding:10px 24px;font-size:14px;font-weight:500;cursor:pointer}
+.btn-primary:hover{background:var(--green-light)}
+.section{padding:2rem 1.25rem}
+.section-title{font-size:1.4rem;font-weight:700;color:var(--brown-dark);margin-bottom:1.25rem;padding-left:.75rem;border-left:4px solid var(--green-leaf)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{background:var(--white);border:1px solid var(--brown-wood);border-radius:20px;padding:5px 14px;font-size:12px;cursor:pointer;color:var(--brown-mid);font-weight:500}
+.tab.active{background:var(--brown-dark);color:var(--white);border-color:var(--brown-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:1rem}
+.card{background:var(--white);border-radius:12px;border:.5px solid #C9A882;overflow:hidden}
+.card-img{width:100%;height:100px;background:var(--brown-wood);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.card-body{padding:.75rem}
+.card-name{font-weight:600;font-size:14px;color:var(--brown-dark)}
+.card-urdu{font-size:12px;color:var(--green-leaf);direction:rtl;margin:.15rem 0}
+.card-desc{font-size:11.5px;color:var(--text-muted);margin:.3rem 0;line-height:1.5}
+.card-price{font-size:15px;font-weight:700;color:var(--green-leaf);margin:.3rem 0}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-bottom:.35rem;font-weight:500}
+.badge-hot{background:#F5E6D3;color:#6B3A1F}
+.badge-new{background:#EAF4E0;color:#2C6E10}
+.badge-deal{background:#FFF3E0;color:#7A4800}
+.add-btn{width:100%;background:var(--brown-dark);color:var(--white);border:none;border-radius:7px;padding:7px;font-size:12px;cursor:pointer;font-weight:500;margin-top:.2rem}
+.add-btn:hover{background:var(--green-leaf)}
+.deal-card{background:var(--white);border-radius:12px;border:1.5px solid var(--green-leaf);padding:1.2rem;display:flex;flex-direction:column;gap:.45rem}
+.deal-name{font-size:1rem;color:var(--brown-dark);font-weight:700}
+.deal-items{font-size:12px;color:var(--text-muted);line-height:1.7}
+.deal-price-row{display:flex;align-items:center;gap:.6rem;margin-top:.2rem;flex-wrap:wrap}
+.orig-price{text-decoration:line-through;color:#aaa;font-size:13px}
+.deal-price{color:var(--green-leaf);font-size:1.2rem;font-weight:700}
+.save-badge{background:#EAF4E0;color:#2C6E10;font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500}
+.timer{font-size:12px;color:#7A4800;font-weight:500;background:#FFF3E0;padding:4px 10px;border-radius:8px;width:fit-content}
+.order-deal-btn{background:var(--green-leaf);color:#fff;border:none;border-radius:8px;padding:8px;font-size:13px;cursor:pointer;font-weight:500;margin-top:.2rem}
+.cart-drawer{position:fixed;right:0;top:0;height:100%;width:300px;background:#fff;border-left:2px solid var(--green-leaf);z-index:200;padding:1.5rem;display:none;flex-direction:column;gap:.75rem;overflow-y:auto}
+.cart-drawer.open{display:flex}
+.cart-header{display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-size:1.1rem;font-weight:700;color:var(--brown-dark)}
+.close-btn{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--brown-dark)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:.5px solid #e0d0c0;font-size:13px}
+.cart-item-name{color:var(--brown-dark);font-weight:500}
+.cart-item-price{color:var(--green-leaf);font-weight:700}
+.rm-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px}
+.cart-total{font-size:15px;font-weight:700;color:var(--brown-dark);padding-top:.5rem;border-top:1.5px solid var(--green-leaf)}
+.checkout-btn{background:var(--green-leaf);color:#fff;border:none;border-radius:8px;padding:10px;font-size:14px;font-weight:500;cursor:pointer;width:100%;margin-top:.5rem}
+.overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(44,26,14,.4);z-index:150}
+.overlay.show{display:block}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--brown-dark);color:var(--green-light);padding:10px 24px;border-radius:20px;font-size:13px;font-weight:500;z-index:300;display:none;border:1px solid var(--green-leaf)}
+.toast.show{display:block}
+.search-bar{width:100%;padding:9px 14px;border:1px solid #C9A882;border-radius:8px;font-size:13px;background:#fff;color:var(--text-dark);margin-bottom:1rem}
+.footer{background:var(--brown-dark);color:var(--cream);text-align:center;padding:2rem 1.5rem;border-top:3px solid var(--green-leaf)}
+.page{display:none}
+.page.active{display:block}
+.wa-btn{position:fixed;bottom:1.5rem;right:1.5rem;background:#25D366;color:#fff;border:none;border-radius:50%;width:50px;height:50px;font-size:22px;cursor:pointer;z-index:110;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.review-card{background:#fff;border-radius:12px;padding:1rem;border:.5px solid #C9A882}
+.stars{color:var(--green-leaf);font-size:14px;margin-bottom:.4rem}
+</style>
+
+<div class="nav">
+  <div class="nav-logo">
+    <div class="logo-circle">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+        <circle cx="50" cy="50" r="50" fill="#6B3A1F"/>
+        <circle cx="50" cy="50" r="48" fill="none" stroke="#8B5E3C" stroke-width="3"/>
+        <text x="18" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">r</text>
+        <text x="48" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">c</text>
+        <ellipse cx="74" cy="55" rx="5" ry="3.5" fill="#4A8C2A" transform="rotate(-20 74 55)"/>
+        <line x1="70" y1="54" x2="74" y2="50" stroke="#4A8C2A" stroke-width="1.5"/>
+        <path d="M32 22 Q36 16 40 22 Q44 16 48 22" stroke="#4A8C2A" stroke-width="2" fill="none"/>
+        <path d="M34 22 Q40 30 46 22" fill="#4A8C2A"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-name">Naeem Cafe</span>
+      <span class="logo-sub">Fresh &amp; Delicious</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('menu')">Menu</a></li>
+    <li><a onclick="showPage('deals')">Deals</a></li>
+    <li><a onclick="showPage('about')">About</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    <i class="ti ti-shopping-cart" style="font-size:16px" aria-hidden="true"></i>
+    Cart <span class="cart-badge" id="cartCount">0</span>
+  </button>
+</div>
+
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="84" height="84">
+        <circle cx="50" cy="50" r="50" fill="#6B3A1F"/>
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#4A8C2A" stroke-width="3"/>
+        <text x="18" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">r</text>
+        <text x="48" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">c</text>
+        <ellipse cx="74" cy="55" rx="5" ry="3.5" fill="#4A8C2A" transform="rotate(-20 74 55)"/>
+        <line x1="70" y1="54" x2="74" y2="50" stroke="#4A8C2A" stroke-width="1.5"/>
+        <path d="M32 22 Q36 16 40 22 Q44 16 48 22" stroke="#4A8C2A" stroke-width="2" fill="none"/>
+        <path d="M34 22 Q40 30 46 22" fill="#4A8C2A"/>
+      </svg>
+    </div>
+    <h1>Naeem <span>Cafe</span></h1>
+    <p>Taste the Difference — Fresh, Fast &amp; Delicious</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('menu')">Order Now</button>
+      <button class="btn-outline" onclick="showPage('menu')">View Menu</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Today's Specials</div>
+    <div class="grid">
+      <div class="card"><div class="card-img">☕</div><div class="card-body"><span class="badge badge-hot">Bestseller</span><div class="card-name">Doodh Patti</div><div class="card-urdu">دودھ پتی</div><div class="card-desc">Rich Pakistani milk tea, brewed to perfection</div><div class="card-price">₨ 80</div><button class="add-btn" onclick="addToCart('Doodh Patti',80)">+ Add to Cart</button></div></div>
+      <div class="card"><div class="card-img">🍔</div><div class="card-body"><span class="badge badge-new">New</span><div class="card-name">Zinger Burger</div><div class="card-urdu">زنگر برگر</div><div class="card-desc">Crispy fried chicken with spicy sauce</div><div class="card-price">₨ 350</div><button class="add-btn" onclick="addToCart('Zinger Burger',350)">+ Add to Cart</button></div></div>
+      <div class="card"><div class="card-img">🍕</div><div class="card-body"><span class="badge badge-deal">Deal</span><div class="card-name">Mini Pizza</div><div class="card-urdu">مینی پیزا</div><div class="card-desc">Loaded with cheese, veggies &amp; spices</div><div class="card-price">₨ 280</div><button class="add-btn" onclick="addToCart('Mini Pizza',280)">+ Add to Cart</button></div></div>
+    </div>
+  </div>
+
+  <div style="background:var(--brown-dark);padding:2rem 1.25rem;margin:0">
+    <div class="section-title" style="color:var(--white);border-color:var(--green-leaf)">Customer Reviews</div>
+    <div class="grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p style="font-size:13px;color:var(--text-dark);line-height:1.6">"Best doodh patti in the city! Super fresh."</p><div style="font-size:12px;color:var(--green-leaf);font-weight:500;margin-top:.5rem">— Ali Hassan</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p style="font-size:13px;color:var(--text-dark);line-height:1.6">"Zinger burger is amazing! Fast delivery too."</p><div style="font-size:12px;color:var(--green-leaf);font-weight:500;margin-top:.5rem">— Sara Khan</div></div>
+      <div class="review-card"><div class="stars">★★★★☆</div><p style="font-size:13px;color:var(--text-dark);line-height:1.6">"Family deal is great value. Will order again!"</p><div style="font-size:12px;color:var(--green-leaf);font-weight:500;margin-top:.5rem">— Usman Raza</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-menu" class="page">
+  <div class="section">
+    <div class="section-title">Full Menu</div>
+    <input class="search-bar" id="searchBar" placeholder="Search items... e.g. burger, chai" oninput="filterMenu()"/>
+    <div class="tabs" id="catTabs">
+      <div class="tab active" onclick="filterCat('all',this)">All</div>
+      <div class="tab" onclick="filterCat('drinks',this)">Hot Drinks</div>
+      <div class="tab" onclick="filterCat('cold',this)">Cold Drinks</div>
+      <div class="tab" onclick="filterCat('burger',this)">Burgers</div>
+      <div class="tab" onclick="filterCat('pizza',this)">Pizza</div>
+      <div class="tab" onclick="filterCat('snack',this)">Snacks</div>
+      <div class="tab" onclick="filterCat('dessert',this)">Desserts</div>
+    </div>
+    <div class="grid" id="menuGrid"></div>
+  </div>
+</div>
+
+<div id="page-deals" class="page">
+  <div style="background:var(--green-leaf);padding:1.5rem;text-align:center">
+    <div style="font-size:1.5rem;font-weight:700;color:#fff">Special Deals &amp; Offers</div>
+    <div style="color:#fff;font-size:13px;opacity:.9;margin-top:.25rem">Limited time — order now!</div>
+  </div>
+  <div class="section"><div class="grid" id="dealsGrid"></div></div>
+</div>
+
+<div id="page-about" class="page">
+  <div class="section" style="max-width:580px;margin:0 auto">
+    <div class="section-title">About Naeem Cafe</div>
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--brown-wood);display:flex;align-items:center;justify-content:center;border:2px solid var(--green-leaf);flex-shrink:0">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="60" height="60">
+          <circle cx="50" cy="50" r="50" fill="#6B3A1F"/>
+          <text x="18" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">r</text>
+          <text x="48" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">c</text>
+          <path d="M34 22 Q40 30 46 22" fill="#4A8C2A"/>
+        </svg>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7">Naeem Cafe has been serving the community with fresh, homestyle Pakistani food and beverages since 2015. Great taste, fair prices, warm atmosphere.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem">
+      <div style="background:#fff;border-radius:10px;padding:.875rem;text-align:center;border:.5px solid #C9A882"><div style="font-size:1.6rem;font-weight:700;color:var(--green-leaf)">500+</div><div style="font-size:11px;color:var(--text-muted)">Happy Customers Daily</div></div>
+      <div style="background:#fff;border-radius:10px;padding:.875rem;text-align:center;border:.5px solid #C9A882"><div style="font-size:1.6rem;font-weight:700;color:var(--green-leaf)">30+</div><div style="font-size:11px;color:var(--text-muted)">Menu Items</div></div>
+      <div style="background:#fff;border-radius:10px;padding:.875rem;text-align:center;border:.5px solid #C9A882"><div style="font-size:1.6rem;font-weight:700;color:var(--green-leaf)">9+</div><div style="font-size:11px;color:var(--text-muted)">Years of Service</div></div>
+      <div style="background:#fff;border-radius:10px;padding:.875rem;text-align:center;border:.5px solid #C9A882"><div style="font-size:1.6rem;font-weight:700;color:var(--green-leaf)">4.8★</div><div style="font-size:11px;color:var(--text-muted)">Average Rating</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:1.1rem;border:.5px solid #C9A882">
+      <div style="font-weight:600;color:var(--brown-dark);margin-bottom:.6rem">Contact Us</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:2.1">
+        <i class="ti ti-phone" aria-hidden="true" style="color:var(--green-leaf);margin-right:6px"></i>+92-300-1234567<br>
+        <i class="ti ti-mail" aria-hidden="true" style="color:var(--green-leaf);margin-right:6px"></i>naeem.cafe@gmail.com<br>
+        <i class="ti ti-clock" aria-hidden="true" style="color:var(--green-leaf);margin-right:6px"></i>Open: 7 AM – 11 PM Daily
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:.5rem">
+    <div style="width:36px;height:36px;border-radius:50%;background:var(--brown-wood);display:flex;align-items:center;justify-content:center;border:2px solid var(--green-leaf)">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+        <circle cx="50" cy="50" r="50" fill="#6B3A1F"/>
+        <text x="18" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">r</text>
+        <text x="48" y="68" font-family="Arial" font-size="52" font-weight="900" fill="white">c</text>
+        <path d="M34 22 Q40 30 46 22" fill="#4A8C2A"/>
+      </svg>
+    </div>
+    <span style="font-size:1.1rem;font-weight:700;color:var(--white)">Naeem Cafe</span>
+  </div>
+  <div style="color:var(--green-light);font-size:12px;margin-bottom:.4rem">Taste the Difference — Fresh, Fast &amp; Delicious</div>
+  <div style="opacity:.45;font-size:11px">© 2024 Naeem Cafe. All rights reserved.</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3><i class="ti ti-shopping-cart" aria-hidden="true"></i> Your Cart</h3>
+    <button class="close-btn" onclick="toggleCart()" aria-label="Close">×</button>
+  </div>
+  <div id="cartItems" style="flex:1;overflow-y:auto"></div>
+  <div class="cart-total" id="cartTotal">Total: ₨ 0</div>
+  <div style="font-size:12px;color:var(--text-muted);margin-top:.25rem">Payment: Cash on Delivery / EasyPaisa / JazzCash</div>
+  <button class="checkout-btn" onclick="placeOrder()">Place Order</button>
+</div>
+
+<button class="wa-btn" title="Order on WhatsApp" onclick="openLink('https://wa.me/923001234567')">
+  <i class="ti ti-brand-whatsapp" style="font-size:22px" aria-hidden="true"></i>
+</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const menuItems=[
+  {name:'Doodh Patti',urdu:'دودھ پتی',desc:'Rich Pakistani milk tea, slow-brewed with full cream milk.',price:80,cat:'drinks',badge:'hot',emoji:'☕'},
+  {name:'Kashmiri Chai',urdu:'کشمیری چائے',desc:'Pink salty tea with nuts and cardamom.',price:120,cat:'drinks',badge:'new',emoji:'🍵'},
+  {name:'Green Tea',urdu:'سبز چائے',desc:'Fresh green tea with lemon and honey.',price:90,cat:'drinks',badge:'',emoji:'🍃'},
+  {name:'Cold Coffee',urdu:'کولڈ کافی',desc:'Blended ice coffee with whipped cream.',price:180,cat:'cold',badge:'hot',emoji:'🧋'},
+  {name:'Mango Shake',urdu:'مینگو شیک',desc:'Fresh mango blended with chilled milk.',price:200,cat:'cold',badge:'new',emoji:'🥭'},
+  {name:'Zinger Burger',urdu:'زنگر برگر',desc:'Crispy fried chicken fillet with spicy sauce and fresh veggies.',price:350,cat:'burger',badge:'hot',emoji:'🍔'},
+  {name:'Chicken Tikka Burger',urdu:'چکن تکہ برگر',desc:'Grilled tikka chicken with mayo and coleslaw.',price:320,cat:'burger',badge:'',emoji:'🍔'},
+  {name:'Mini Pizza',urdu:'مینی پیزا',desc:'Personal size pizza loaded with cheese and fresh toppings.',price:280,cat:'pizza',badge:'deal',emoji:'🍕'},
+  {name:'Chicken Pizza',urdu:'چکن پیزا',desc:'Medium pizza with BBQ chicken and mozzarella.',price:550,cat:'pizza',badge:'hot',emoji:'🍕'},
+  {name:'Samosa (2 pcs)',urdu:'سموسہ',desc:'Crispy fried samosa filled with spiced potato and peas.',price:60,cat:'snack',badge:'',emoji:'🥟'},
+  {name:'French Fries',urdu:'فرنچ فرائز',desc:'Crispy golden fries with dipping sauce.',price:150,cat:'snack',badge:'',emoji:'🍟'},
+  {name:'Gulab Jamun',urdu:'گلاب جامن',desc:'Soft milk-solid dumplings in sugar syrup.',price:100,cat:'dessert',badge:'new',emoji:'🍮'},
+  {name:'Kheer',urdu:'کھیر',desc:'Traditional rice pudding with cardamom and rose water.',price:120,cat:'dessert',badge:'',emoji:'🍚'},
+];
+const deals=[
+  {name:'Family Deal',items:['2x Zinger Burger','2x Cold Coffee','1x French Fries','2x Gulab Jamun'],orig:1300,price:999,save:301,timer:true,emoji:'👨‍👩‍👧‍👦'},
+  {name:'Student Combo',items:['1x Doodh Patti','1x Samosa (2 pcs)','1x Mini Pizza'],orig:420,price:299,save:121,timer:false,emoji:'🎓'},
+  {name:'Breakfast Deal',items:['2x Doodh Patti','2x Samosa (2 pcs)','1x Kheer'],orig:420,price:320,save:100,timer:true,emoji:'🌅'},
+];
+let cart=[];
+let activeFilter='all';
+
+function renderMenu(items){
+  const g=document.getElementById('menuGrid');
+  if(!items.length){g.innerHTML='<p style="color:var(--text-muted);font-size:14px;grid-column:1/-1">Koi item nahi mila.</p>';return;}
+  g.innerHTML=items.map(i=>`<div class="card"><div class="card-img">${i.emoji}</div><div class="card-body">${i.badge?`<span class="badge badge-${i.badge==='hot'?'hot':i.badge==='new'?'new':'deal'}">${i.badge==='hot'?'Bestseller':i.badge==='new'?'New':'Deal'}</span>`:''}<div class="card-name">${i.name}</div><div class="card-urdu">${i.urdu}</div><div class="card-desc">${i.desc}</div><div class="card-price">₨ ${i.price}</div><button class="add-btn" onclick="addToCart('${i.name}',${i.price})">+ Add to Cart</button></div></div>`).join('');
+}
+function renderDeals(){
+  document.getElementById('dealsGrid').innerHTML=deals.map(d=>`<div class="deal-card"><div style="font-size:2rem">${d.emoji}</div><div class="deal-name">${d.name}</div><div class="deal-items">${d.items.map(it=>`• ${it}`).join('<br>')}</div><div class="deal-price-row"><span class="orig-price">₨ ${d.orig}</span><span class="deal-price">₨ ${d.price}</span><span class="save-badge">Save ₨ ${d.save}!</span></div>${d.timer?'<div class="timer"><i class="ti ti-clock" aria-hidden="true"></i> Limited time!</div>':''}<button class="order-deal-btn" onclick="addToCart('${d.name} (Deal)',${d.price})">Order This Deal</button></div>`).join('');
+}
+function filterMenu(){
+  const q=document.getElementById('searchBar').value.toLowerCase();
+  renderMenu(menuItems.filter(i=>(activeFilter==='all'||i.cat===activeFilter)&&(i.name.toLowerCase().includes(q)||i.urdu.includes(q))));
+}
+function filterCat(cat,el){
+  activeFilter=cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  filterMenu();
+}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(id==='menu')renderMenu(menuItems);
+  if(id==='deals')renderDeals();
+  window.scrollTo(0,0);
+}
+function addToCart(name,price){
+  const ex=cart.find(i=>i.name===name);
+  if(ex)ex.qty++;else cart.push({name,price,qty:1});
+  updateCart();showToast(name+' cart mein add ho gaya!');
+}
+function removeItem(idx){cart.splice(idx,1);updateCart();}
+function updateCart(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartTotal').textContent='Total: ₨ '+total.toLocaleString();
+  document.getElementById('cartItems').innerHTML=cart.length===0?'<p style="font-size:13px;color:#aaa;text-align:center;margin-top:2rem">Cart khali hai</p>':cart.map((i,idx)=>`<div class="cart-item"><div><div class="cart-item-name">${i.name}</div><div style="font-size:11px;color:#aaa">x${i.qty} × ₨${i.price}</div></div><div style="display:flex;align-items:center;gap:6px"><span class="cart-item-price">₨${(i.price*i.qty).toLocaleString()}</span><button class="rm-btn" onclick="removeItem(${idx})" aria-label="Remove">×</button></div></div>`).join('');
+}
+function toggleCart(){
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function placeOrder(){
+  if(!cart.length){showToast('Pehle kuch items add karein!');return;}
+  cart=[];updateCart();toggleCart();showToast('Order place ho gaya! Jald deliver karenge.');
+}
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+renderMenu(menuItems);renderDeals();
+</script>
